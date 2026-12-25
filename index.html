@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Laudo de poço</title>
+<meta name="claude:search" content="App de celular para empresa de perfuração de poços fazer o laudo técnico do poço tubular. A pessoa anota profundidade, nível estático e dinâmico, vazão e altura da bomba numa tela só, vê o desenho do poço mudar na hora e baixa o laudo em PDF. Visual azul-petróleo com o cano, a água e a bomba desenhados. Arrastando para o lado abre um medidor de vazão com balde, cronômetro e mostrador verde. Ficha de poço artesiano.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b191d);--ink:light-dark(#10262c,#e6f0f1);--soft:light-dark(#50666c,#9db3b8);--tint:light-dark(#e4f0f2,#15292f);--line:light-dark(#b9cdd1,#35505a);--agua:#00566b;--link:light-dark(#00566b,#7fd0e2);--barro:light-dark(#b23f1f,#ff9470);--paper:light-dark(#fff,#0b191d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.1;margin:0}
+h1{font-size:34px}h2{font-size:26px}h3{font-size:19px}p{margin:0;max-width:66ch}
+.in{max-width:1120px;margin:auto;padding-inline:16px}
+button,.btn{font:600 16px/1.2 Barlow,system-ui,sans-serif;min-height:46px;padding:10px 18px;border-radius:6px;border:1.5px solid var(--link);background:none;color:var(--link);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.go{background:var(--barro);border-color:var(--barro);color:light-dark(#fff,#24100a)}
+.txt{border-color:transparent;padding-inline:8px}
+:focus-visible{outline:3px solid var(--barro);outline-offset:2px}
+input,select,textarea{font:16px/1.4 Barlow,system-ui,sans-serif;width:100%;min-height:46px;padding:9px 11px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+textarea{min-height:130px;resize:vertical}label{display:block;font-weight:500;font-size:15px}label>*{margin-top:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.soft{color:var(--soft);font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--agua);color:#fff}header .in{padding-block:18px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header button{color:#fff;border-color:#8fc3cf}header .soft{color:#c9e4ea}
+header :focus-visible{outline-color:#fff}
+</style>
+<header><div class="in"><div><h1 id="tit">Laudos de poço</h1><div class="soft" id="stat" role="status">Preencha no campo e entregue em PDF</div></div><div class="row"><button id="volta" hidden>Todos os laudos</button><button id="emp">Minha empresa</button></div></div></header>
+<style>
+main{padding-block:20px 110px}
+.lista{list-style:none;margin:16px 0 0;padding:0}.lista li{display:flex;gap:14px;border-bottom:1px solid var(--line);padding:14px 0;align-items:stretch}
+.lista .tira{width:34px;flex:none;min-height:84px;display:flex;flex-direction:column;border-radius:3px;overflow:hidden;background:var(--tint)}
+.lista .c{flex:1}.lista .ab{border:0;padding:0;min-height:0;font:700 20px/1.2 "Barlow Semi Condensed",sans-serif;text-align:left;justify-content:flex-start;color:var(--ink)}
+.lista .row button{min-height:44px}
+.vazio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}.vazio p{margin:12px 0 20px}
+
+.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:0 36px;align-items:start}.ed aside{grid-row:span 2}.fi{margin-top:6px}.av{background:light-dark(#fbe3da,#4a2013);padding:10px 12px;border-radius:6px;margin-bottom:10px;font-weight:500}
+.ed aside{position:sticky;top:12px}.ed aside svg,.vazio svg{width:100%;height:auto;display:block}
+.g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 12px;margin:14px 0 24px}.g>*{grid-column:span 6}.g>.m{grid-column:span 3}.g>.t{grid-column:span 2}.g label{align-self:end}
+.it{border:1.5px solid var(--line);border-radius:6px;padding:12px;margin-top:10px}.it .g{margin:0}.it .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.passo{background:var(--tint);border-radius:6px;padding:14px;margin-bottom:14px}.passo div{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;gap:10px;margin:6px 0}.passo button{font-size:28px;padding:0;min-height:56px}.passo input{font:700 28px "Barlow Semi Condensed",sans-serif;text-align:center}
+.fl{stroke-dasharray:9 5;animation:fl 1s linear infinite}@keyframes fl{to{stroke-dashoffset:-14}}
+.bar{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1.5px solid var(--line);padding:10px 0;z-index:2}.bar .in{display:flex;justify-content:space-between;gap:10px}
+#toast{position:fixed;left:16px;right:16px;bottom:82px;max-width:520px;margin:auto;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:3}#toast button{color:inherit;border-color:currentColor}
+#pad{width:100%;max-width:500px;aspect-ratio:3/1;border:1.5px dashed var(--line);border-radius:6px;background:#fff;touch-action:none;display:block;margin:8px 0}
+.logo{max-width:180px;max-height:80px;background:#fff;display:block;margin:8px 0}
+@media(max-width:820px){.ed,.vazio{grid-template-columns:minmax(0,1fr)}.ed aside{position:static}.fi{margin-top:24px}h1{font-size:28px}}
+</style>
+<style>
+.abas{display:grid;grid-template-columns:1fr 1fr;border-bottom:1.5px solid var(--line)}.abas button{border:0;border-bottom:4px solid transparent;border-radius:0;color:var(--soft)}.abas [aria-current=true]{color:var(--ink);border-color:var(--barro)}
+#pag{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}#pag::-webkit-scrollbar{display:none}
+.p{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}.p.fora{max-height:100vh;overflow:hidden}
+#med{padding-block:20px 60px;max-width:560px}#rel{max-width:420px;margin:auto}#rel svg{width:100%;display:block}
+.lt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0 18px}.lt button{padding:4px}.lt [aria-pressed=true]{background:var(--link);color:var(--bg)}
+#cro{width:100%;min-height:84px;font-size:22px;margin:6px 0 14px;font-variant-numeric:tabular-nums}#cro.on{background:#167a3a;border-color:#167a3a;color:#fff}
+</style>
+<div class="abas in" role="group" aria-label="Páginas"><button id="a0" aria-current="true">Laudo</button><button id="a1">Medir vazão</button></div>
+<div id="pag"><div class="p" id="p0"><main class="in" id="app"><p>Abrindo seus laudos…</p></main></div>
+<div class="p fora" id="p1" inert><section class="in" id="med"><h2>Medidor de vazão</h2><div id="rel" role="status"></div>
+<label for="ml">Tamanho do balde (litros)<input id="ml" inputmode="decimal" autocomplete="off"></label><div class="lt" id="lt"></div>
+<button id="cro" class="go">Começar a encher</button>
+<label for="ms">Segundos para encher<input id="ms" inputmode="decimal" autocomplete="off"></label><p class="soft" style="margin:6px 0 18px">Use o cronômetro ou digite os segundos.</p>
+<button id="usa" style="width:100%" disabled>Usar essa vazão no laudo</button></section></div></div>
+<div class="bar" id="bar" hidden><div class="in"><button id="ant">Voltar</button><button id="pdf" class="go">Baixar laudo em PDF</button></div></div>
+<div id="toast" role="status" hidden><span></span><button hidden>Desfazer</button></div>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), app=$('app'), clone=o=>JSON.parse(JSON.stringify(o));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// aceita "12,5", "2.500" (milhar) e "2.500,75"
+const num=s=>{s=String(s??'').trim().replace(/\s/g,'');if(!s)return null;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');const n=Number(s);return Number.isFinite(n)?n:null};
+const fmt=(n,d=2)=>n==null?'':n.toLocaleString('pt-BR',{maximumFractionDigits:d});
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dbr=s=>s?s.split('-').reverse().join('/'):'';
+
+/* materiais: cor e textura do corte */
+const MAT={'Solo':['#a9673f','p'],'Argila':['#c4694a','h'],'Areia':['#ecd08a','p'],'Cascalho':['#cdb78e','o'],'Arenito':['#dfa55f','p'],'Siltito ou folhelho':['#93998c','h'],'Calcário':['#c3d0cf','b'],'Rocha alterada':['#b59a86','x'],'Granito ou gnaisse':['#a39da6','x'],'Xisto':['#7f9189','d'],'Basalto':['#6f767c','x'],'Outro':['#cfc8bd','']};
+const UF='AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
+
+/* abas: [chave, rótulo, largura, tipo/opções] */
+const F={
+nivel:[['cliente','Nome do cliente',''],['prof','Profundidade (m)','m','n'],['larg','Largura (polegadas)','m','n'],['ne','Nível estático (m)','m','n'],['nd','Nível dinâmico (m)','m','n'],['q','Vazão (litros por hora)','','n']],
+empresa:[['nome','Nome da empresa',''],['tel','Telefone','m','tel'],['resp','Responsável técnico',''],['reg','Registro (CREA ou CFT)','m']]};
+const EX={ex:1,cliente:'Fazenda Boa Vista (exemplo)',num:'Exemplo',prof:'60',larg:'4',boca:'0,5',tubos:[{tipo:'Filtro',de:'38',ate:'44'},{tipo:'Filtro',de:'50',ate:'56'}],ne:'8',nd:'32',q:'3000',bprof:'35'};
+
+/* ---------- guardar: no aparelho na hora, na conta quando há internet ---------- */
+let S={d:{},dirty:{},del:{}},mem=false,col=null,dbx=null,assets=null,downloads=null,uid=null,pushing=false,tmr;
+const KEY='laudo-poco-1';
+try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.d)S={d:j.d,dirty:j.dirty||{},del:j.del||{}}}catch(e){}
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));mem=false}catch(e){mem=true}};
+let V='lista',L=null,T='cliente';
+const E=()=>S.d.empresa||{};
+function stat(){const n=Object.keys(S.dirty).length+Object.keys(S.del).length;
+ $('stat').textContent=n?(mem?'Ainda não salvo, não feche a página':'Salvo neste aparelho, falta enviar para sua conta'):col?'Tudo salvo na sua conta':'Preencha no campo e entregue em PDF'}
+function touch(o){if(o.id==='rascunho')return;o.upd=Date.now();S.d[o.id]=o;S.dirty[o.id]=1;local();stat();clearTimeout(tmr);tmr=setTimeout(push,1200)}
+async function push(){if(!col||pushing)return;pushing=true;
+ try{for(const id of Object.keys(S.del)){await dbx.doc('data/users/'+uid+'/'+id).delete();delete S.del[id]}
+ for(const id of Object.keys(S.dirty)){const o=S.d[id];if(!o){delete S.dirty[id];continue}const u=o.upd;await dbx.doc('data/users/'+uid+'/'+id).set(clone(o));if(S.d[id]?.upd===u)delete S.dirty[id]}}catch(e){}
+ pushing=false;local();stat()}
+async function pull(){if(!col)return;try{const s=await col.get(),c={};s.docs.forEach(d=>c[d.id]=clone(d.data()));let mud=0;
+ for(const id in c)if(!S.del[id]&&(!S.d[id]||c[id].upd>S.d[id].upd)){S.d[id]=c[id];delete S.dirty[id];mud=1;if(L?.id===id)L=S.d[id]}
+ if(!s.metadata?.fromCache)for(const id in S.d)if(!c[id]&&!S.dirty[id]&&L?.id!==id){delete S.d[id];mud=1}
+ local();if(mud)tela()}catch(e){}push()}
+addEventListener('online',push);setInterval(()=>{if(Object.keys(S.dirty).length||Object.keys(S.del).length)push()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&V==='lista')pull()});
+async function liga(){const u=window.claude?.use;if(!u)return;
+ u('downloads').then(x=>{downloads=x}).catch(()=>{});u('assets').then(x=>{assets=x;}).catch(()=>{});
+ try{const [d,us]=await Promise.all([u('db'),u('user')]);uid=us&&await us.id();if(d&&uid){dbx=d;col=d.collection('data/users/'+uid);await pull();stat()}}catch(e){}}
+
+/* ---------- contas ---------- */
+const lim=(l)=>Math.max(num(l.prof)||0,...(l.camadas||[]).map(c=>num(c.ate)||0),...(l.tubos||[]).map(c=>num(c.ate)||0));
+const camadas=l=>{let de=0;return (l.camadas||[]).map(c=>{const a=num(c.ate),r={...c,de,a};if(a!=null)de=a;return r}).filter(c=>c.a!=null&&c.a>c.de)};
+const canos=l=>{const T=(l.tubos||[]).filter(t=>num(t.de)!=null&&num(t.ate)>num(t.de)),p=num(l.prof);if(T.some(t=>t.tipo!=='Filtro'))return T;if(p==null)return T;if(!T.length)return[{tipo:'Cano',de:'0',ate:String(p)}];
+ const R=[];let y=0;for(const t of [...T].sort((a,b)=>num(a.de)-num(b.de))){if(num(t.de)>y)R.push({tipo:'Cano fechado',de:fmt(y),ate:t.de});R.push(t);y=Math.max(y,num(t.ate))}if(y<p)R.push({tipo:'Cano fechado',de:fmt(y),ate:fmt(p)});return R};
+const calc=l=>{const ne=num(l.ne),nd=num(l.nd),q=num(l.q),s=ne!=null&&nd!=null?nd-ne:null;return{ne,nd,q,s,ce:q!=null&&s>0?q/1000/s:null}};
+const vaz=q=>q==null?'':fmt(q,0)+' L/h ('+fmt(q/1000)+' m³/h)';
+function avisos(l){const r=[],p=num(l.prof),k=calc(l),b=num(l.bprof);
+ if(k.s!=null&&k.s<0)r.push('O nível dinâmico está mais raso que o estático.');if(p!=null&&k.nd>p)r.push('O nível dinâmico está mais fundo que o poço.');
+ if(p!=null&&b>p)r.push('A bomba está mais funda que o poço.');if(b!=null&&k.nd!=null&&b<=k.nd)r.push('A bomba está fora da água: o nível dinâmico é '+fmt(k.nd)+' m.');
+ for(const t of l.tubos||[]){const d=num(t.de),a=num(t.ate);if(d!=null&&a!=null&&(a<=d||(p!=null&&a>p))){r.push('Confira a profundidade dos filtros.');break}}return r}
+
+/* ---------- desenho: uma lista de formas que vira SVG na tela e vetor no PDF ---------- */
+function perfil(l,W,H,fs){const P=[],mx=lim(l)||60,cs=camadas(l),tb=canos(l),k=calc(l),top=fs*2.2,ax=fs*3.2,gw=W*.5,cx=ax+gw/2,bw=gw*.44,lg=num(l.larg),cw=gw*Math.min(.4,Math.max(.22,.2+.02*(lg||4))),Lb=[];
+ for(const c of cs)Lb.push([(c.de+c.a)/2,c.mat,`${fmt(c.de)} a ${fmt(c.a)} m${c.obs?', '+c.obs:''}`,'t']);
+ if(k.ne!=null)Lb.push([k.ne,'Nível estático',fmt(k.ne)+' m','a']);if(k.nd!=null)Lb.push([k.nd,'Nível dinâmico',fmt(k.nd)+' m','a']);
+ for(const e of l.entradas||[])if(num(e.prof)!=null)Lb.push([num(e.prof),'Entrada de água',fmt(num(e.prof))+' m'+(e.obs?', '+e.obs:''),'a']);
+ const pf=num(l.prof),pb=num(l.bprof),livre=pf!=null&&pb!=null&&pf>pb?pf-pb:null;
+ if(pf>0)Lb.push([pf,'Fundo do poço',fmt(pf)+' m','t']);if(livre!=null)Lb.push([(pf+pb)/2,fmt(livre)+' m livres','da bomba ao fundo','b']);
+ if(num(l.bprof)!=null)Lb.push([num(l.bprof),'Bomba a '+fmt(num(l.bprof))+' m','dentro do cano','b']);
+ for(const t of tb){const a=num(t.de),b=num(t.ate);if(a!=null&&b>a&&t.tipo!=='Cano')Lb.push([(a+b)/2,t.tipo==='Filtro'?'Filtro':'Cano fechado',`${fmt(a)} a ${fmt(b)} m`,t.tipo==='Filtro'?'a':'t'])}
+ const gap=fs*2.75;H=Math.max(H,Lb.length*gap+top+fs*2);const bot=H-fs,y=m=>top+Math.min(m,mx)/mx*(bot-top);
+ if(!cs.length){P.push({r:[ax,top,gw,bot-top],f:'#dfa55f'});for(let j=fs*.6,i=0;j<bot-top-1;j+=fs*1.05,i++)for(let x=fs*(i%2?.95:.37);x<gw-2;x+=fs*1.37)P.push({c:[ax+x,top+j,fs*.075],f:'#00000055'})}
+ for(const c of cs){const [f,tx]=MAT[c.mat]||MAT.Outro,a=y(c.de),h=y(c.a)-a;P.push({r:[ax,a,gw,h],f});const st=fs*1.05,D='#00000055';
+  for(let j=st*.6,i=0;j<h-1;j+=st,i++)for(let x=(i%2?st*.9:st*.35);x<gw-2;x+=st*1.3){const X=ax+x,Y=a+j,z=fs*.28;
+   if(tx==='p')P.push({c:[X,Y,fs*.075],f:D});if(tx==='o'&&i%2)P.push({c:[X,Y,fs*.22],s:D});
+   if(X+z*2<ax+gw){if(tx==='h')P.push({l:[X,Y,X+z*2,Y],s:D});if(tx==='d')P.push({l:[X,Y,X+z*1.6,Math.min(Y+z,a+h)],s:D});
+   if(tx==='x'&&Y+z<a+h){P.push({l:[X,Y,X+z,Y+z],s:D});P.push({l:[X+z,Y,X,Y+z],s:D})}}
+   }
+  if(tx==='b')for(let j=0,i=0;j<h;j+=st,i++){P.push({l:[ax,a+j,ax+gw,a+j],s:D});for(let x=i%2?st:st*2;x<gw;x+=st*2)P.push({l:[ax+x,a+j,ax+x,Math.min(a+j+st,a+h)],s:D})}
+  P.push({l:[ax,a+h,ax+gw,a+h],s:'#00000088'})}
+ const fim=y(num(l.prof)||mx);P.push({r:[cx-bw/2,top,bw,fim-top],f:'#e9dfcc',s:'#4a4038'});if(tb.length)for(const t of tb){const d=num(t.de),a=num(t.ate);if(d!=null&&a>d)P.push({r:[cx-cw/2,y(d),cw,y(a)-y(d)],f:'#fbfaf6'})}
+ const cm=num(l.cim);if(cm>0)for(const s of[-1,1])P.push({r:[s<0?cx-bw/2:cx+cw/2,top,(bw-cw)/2,y(cm)-top],f:'#8b9296'});
+ if(k.ne!=null)P.push({r:[cx-cw/2,y(k.ne),cw,Math.max(0,fim-y(k.ne))],f:'#7cc6dc'});if(k.nd!=null&&k.nd>k.ne)P.push({r:[cx-cw/2,y(k.nd),cw,Math.max(0,fim-y(k.nd))],f:'#2b8fb0'});
+ for(const t of tb){const d=num(t.de),a=num(t.ate);if(d==null||a==null||a<=d)continue;const y1=y(d),y2=y(a);
+  if(t.tipo==='Filtro'){for(let j=y1;j<y2;j+=fs*.36)for(const q of[-1,1])P.push({l:[cx+q*cw/2,j,cx+q*cw*.3,j],s:'#0c3440',w:fs*.1});const n=Math.max(1,Math.floor((y2-y1)/(fs*.95)));for(let i=0;i<n;i++)for(const q of[-1,1]){const Y0=y1+(i+.5)*(y2-y1)/n,A=[];for(let u=0;u<=12;u++)A.push(cx+q*(gw*.46-u/12*(gw*.46-cw*.36)),Y0+Math.sin(u*1.05)*fs*.17);P.push({pl:A,s:'#ffffff',w:fs*.3});P.push({pl:A,s:'#0a7fb0',w:fs*.17,an:1})}}
+  for(const s of[-1,1])P.push({l:[cx+s*cw/2,y1,cx+s*cw/2,y2],s:'#0c3440',w:t.tipo==='Filtro'?fs*.1:fs*.28})}
+ const bo=Math.min(fs*1.2,(num(l.boca)||0)*fs*1.6);if(bo)P.push({r:[cx-cw/2,top-bo,cw,bo],f:'#ffffff',s:'#0c3440'});
+ P.push({l:[ax-fs*.4,top,ax+gw+fs*.4,top],s:'#4a4038',w:fs*.17});
+ for(const e of l.entradas||[]){const n=num(e.prof);if(n!=null)for(const s of[-1,1])P.push({l:[cx+s*gw*.42,y(n),cx+s*bw/2,y(n)],s:'#0079a0',w:fs*.28})}
+ for(const [n,t] of[[k.ne,'NE'],[k.nd,'ND']])if(n!=null){const Y=y(n);P.push({l:[cx-cw/2,Y,ax+gw,Y],s:'#00566b',w:fs*.15});P.push({pl:[cx-cw/2,Y,cx-bw/2-fs*.1,Y-fs*.45,cx-bw/2-fs*.1,Y+fs*.45,cx-cw/2,Y],s:'#00566b',w:fs*.13});P.push({r:[ax+fs*.2,Y-fs*.62,fs*1.75,fs*1.24],f:'#00566b'});P.push({t:[ax+fs*1.07,Y+fs*.34,t],a:'middle',z:fs*.92,f:'#ffffff',b:1})}
+ if(lg)P.push({t:[cx+cw/2+fs*.6,top-fs*.55,fmt(lg)+' polegadas'],z:fs*.95,f:'ink',b:1});
+ const bp=num(l.bprof);if(bp!=null){const yb=Math.max(y(bp),top+fs*2.8),h=fs*2.7,w=cw*.46,t0=top-fs*1.7;P.push({r:[cx-fs*.17,t0,fs*.34,yb-h-t0],f:'#e4e8e9',s:'#38464b'});P.push({r:[ax,t0,cx-ax+fs*.17,fs*.34],f:'#e4e8e9',s:'#38464b'});P.push({l:[cx+fs*.45,top-bo,cx+fs*.45,yb-h],s:'#10181a',w:fs*.08});
+  P.push({r:[cx-w/2,yb-h,w,h],f:'#b23f1f',s:'#4d1709'});P.push({r:[cx-w/2,yb-h*.62,w,h*.16],f:'#f3d9cf',s:'#4d1709'});P.push({r:[cx-w*.32,yb-h,w*.18,h*.36],f:'#e08a6d'});P.push({l:[cx+w/2,yb,ax+gw,yb],s:'#8f2c12',w:fs*.14})}
+ if(pf>0)P.push({l:[ax,y(pf),ax+gw,y(pf)],s:'#4a4038',w:fs*.2});
+ if(livre!=null){const X=ax+gw-fs*.8,a=Math.max(y(pb),top+fs*2.8),b=y(pf),z=Math.min(fs*.45,(b-a)/3);if(b>a){P.push({l:[X,a,X,b],s:'#8f2c12',w:fs*.14});for(const [v,q] of[[a,1],[b,-1]])P.push({pl:[X-z*.7,v+q*z,X,v,X+z*.7,v+q*z],s:'#8f2c12',w:fs*.14})}}
+ const st=[1,2,5,10,20,50,100,200].find(s=>mx/s<=10)||500;for(let m=0;m<=mx+.001;m+=st){P.push({l:[ax-fs*.4,y(m),ax,y(m)],s:'ink'});P.push({t:[ax-fs*.6,y(m)+fs*.33,fmt(m)],a:'end',z:fs*.92,f:'soft'})}
+ Lb.sort((a,b)=>a[0]-b[0]);let Y=Lb.map(b=>y(b[0]));for(let i=0;i<Y.length;i++)Y[i]=Math.max(Y[i],i?Y[i-1]+gap:top+fs*.6);for(let i=Y.length-1;i>=0;i--)Y[i]=Math.min(Y[i],i<Y.length-1?Y[i+1]-gap:bot-fs*.9);
+ const lx=ax+gw+fs*1.7;Lb.forEach((b,i)=>{const c=b[3]==='a'?'agua':b[3]==='b'?'barro':'ink',mc=Math.floor((W-lx)/(fs*.47));P.push({l:[ax+gw,y(b[0]),lx-fs*.4,Y[i]],s:c});P.push({t:[lx,Y[i]+fs*.1,b[1]],f:c,b:1,z:fs});P.push({t:[lx,Y[i]+fs*1.2,b[2].length>mc?b[2].slice(0,mc-1)+'…':b[2]],f:'soft',z:fs*.9})});
+ return{P,W,H}}
+const TV={ink:'var(--ink)',soft:'var(--soft)',agua:'var(--link)',barro:'var(--barro)',line:'var(--line)'},r1=n=>Math.round(n*10)/10;
+const svg=(g,alt)=>!g?'':`<svg viewBox="0 0 ${g.W} ${r1(g.H)}" role="img" aria-label="${esc(alt)}" font-family="Barlow,sans-serif">`+g.P.map(p=>{const f=TV[p.f]||p.f||'none',s=TV[p.s]||p.s,k=`fill="${f}"${s?` stroke="${s}" stroke-width="${p.w||1}"`:''}`;
+ return p.r?`<rect x="${r1(p.r[0])}" y="${r1(p.r[1])}" width="${r1(p.r[2])}" height="${r1(Math.max(0,p.r[3]))}" ${k}/>`:p.c?`<circle cx="${r1(p.c[0])}" cy="${r1(p.c[1])}" r="${p.c[2]}" ${k}/>`:p.pl?`<path ${p.an?'class="fl" ':''}stroke-linecap="round" d="M${p.pl.map(r1).join(' ')}" ${k}/>`:p.l?`<path d="M${p.l.slice(0,2).map(r1)}L${p.l.slice(2).map(r1)}" ${k}/>`:`<text x="${r1(p.t[0])}" y="${r1(p.t[1])}" font-size="${p.z}" text-anchor="${p.a||'start'}" ${p.b?'font-weight="600"':''} fill="${f}">${esc(p.t[2])}</text>`}).join('')+'</svg>';
+
+/* ---------- telas ---------- */
+function campo(o,[k,r,w,t],px='f-'){const v=o[k]??'',id=px+k;let c;
+ if(Array.isArray(t))c=`<select id="${id}" data-k="${k}"><option value="">Escolher</option>${t.map(x=>`<option${x===v?' selected':''}>${x}</option>`).join('')}</select>`;
+ else c=`<input id="${id}" data-k="${k}" value="${esc(v)}" ${t==='date'?'type="date"':t==='tel'?'type="tel"':t==='n'?'inputmode="decimal"':''} autocomplete="off">`;
+ return `<label class="${w}" for="${id}">${r}${c}</label>`}
+const grade=(o,k)=>`<div class="g">${F[k].map(f=>campo(o,f)).join('')}</div>`;
+const LST={tubos:[['de','De (m)','m','n'],['ate','Até (m)','m','n']]};
+const filtros=()=>`<div data-l="tubos">${(L.tubos||[]).map((o,i)=>`<div class="it" data-i="${i}"><div class="top"><b>${esc(o.tipo||'Filtro')}</b><button class="txt" data-rm="tubos">Remover</button></div><div class="g">${LST.tubos.map(f=>campo(o,f,'tubos'+i+'-')).join('')}</div></div>`).join('')}<div class="row" style="margin-top:12px"><button data-add="tubos">Adicionar filtro</button></div></div>`;
+const PASSO=()=>`<div class="passo"><label for="f-bprof">Altura da bomba (metros abaixo do chão)</label><div><button data-p="-1" aria-label="Subir a bomba 1 metro">−</button><input id="f-bprof" data-k="bprof" inputmode="decimal" autocomplete="off" value="${esc(L.bprof)}"><button data-p="1" aria-label="Descer a bomba 1 metro">+</button></div><p class="soft">Digite ou use − e +. A bomba muda de lugar no desenho abaixo.</p></div>`;
+
+function tela(){const ed=V==='edit';$('volta').hidden=V==='lista';$('emp').hidden=V==='empresa';$('bar').hidden=!ed||G===1;$('tit').textContent=ed?(L.cliente||'Novo laudo'):V==='empresa'?'Minha empresa':'Laudos de poço';
+ if(ed)app.innerHTML=`${L.ex?'<p style="margin-bottom:12px"><b>Exemplo com dados inventados.</b> O PDF sai marcado como exemplo.</p>':''}<div class="ed"><section>${grade(L,'nivel')}</section><aside>${PASSO()}<div id="avisos" role="status"></div><div id="corte"></div></aside><section class="fi"><h3>Filtros</h3><p class="soft">Só se quiser mostrar no desenho. O resto aparece como cano fechado.</p>${filtros()}</section></div>`,corte();
+ else if(V==='empresa'){const e=E();app.innerHTML=`<p class="soft">Preencha uma vez. Vai no cabeçalho e na assinatura de todos os laudos.</p>${grade(e,'empresa')}<h3>Logomarca</h3>${e.logo?`<img class="logo" src="${esc(e.logo)}" alt="Logomarca">`:''}<div class="row" style="margin:10px 0 26px"><label class="btn" for="logo">${e.logo?'Trocar imagem':'Escolher imagem'}<input id="logo" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;min-height:0;height:1px;padding:0;margin:0"></label></div><h3>Assinatura do responsável técnico</h3><p class="soft">O próprio responsável assina com o dedo, ou deixe em branco para assinar no papel.</p><canvas id="pad" width="750" height="250" aria-label="Área de assinatura"></canvas><button id="limpa">Limpar assinatura</button>`;pad()}
+ else{const D=Object.values(S.d).filter(o=>o.id!=='empresa').sort((a,b)=>b.upd-a.upd);
+  if(!D.length)app.innerHTML=`<div class="vazio"><div><h2>Faça o primeiro laudo</h2><p>Anote a água, a profundidade e a altura da bomba. O desenho e o PDF saem prontos.</p><div class="row"><button class="go" id="novo">Novo laudo</button><button id="exemplo">Ver um exemplo</button></div></div><div>${svg(perfil(EX,400,440,13),'Exemplo de perfil de poço')}<p class="soft">Desenho de exemplo, com dados inventados.</p></div></div>`;
+  else{app.innerHTML=`<div class="row"><button class="go" id="novo">Novo laudo</button><button id="exemplo">Ver um exemplo</button></div><label for="busca" style="margin-top:16px">Procurar por cliente ou número<input id="busca" type="search"></label><ul class="lista" id="ul"></ul>`;itens(D,'')}}}
+function itens(D,q){q=q.toLowerCase();const R=D.filter(l=>[l.cliente,l.mun,l.local,l.num].join(' ').toLowerCase().includes(q));$('ul').innerHTML=R.map(l=>{const c=camadas(l),k=calc(l);return `<li data-id="${esc(l.id)}"><span class="tira" aria-hidden="true">${c.map(x=>`<i style="flex:${x.a-x.de};background:${(MAT[x.mat]||MAT.Outro)[0]}"></i>`).join('')}</span><div class="c"><button class="ab" data-a="abre">${esc(l.cliente||'Sem nome')}</button><div class="soft">${esc([l.num&&'Nº '+l.num,l.mun,dbr(l.data)].filter(Boolean).join(', '))}</div><div>${esc([num(l.prof)!=null&&fmt(num(l.prof))+' m',k.q!=null&&fmt(k.q,0)+' L/h'].filter(Boolean).join(', ')||'Começado')}</div><div class="row"><button class="txt" data-a="dup">Duplicar</button><button class="txt" data-a="apaga">Apagar</button></div></div></li>`}).join('')||'<li>Nenhum laudo com esse nome.</li>'}
+function corte(){const c=$('corte');if(!c)return;c.innerHTML=svg(perfil(L,400,innerWidth>820?480:400,13),'Desenho do poço com a água e a bomba');$('avisos').innerHTML=avisos(L).map(a=>`<p class="av">${esc(a)}</p>`).join('')}
+let tt;function toast(m,desf,fim){const b=$('toast'),x=b.lastElementChild;clearTimeout(tt);if(b.fim){b.fim();}b.fim=fim;b.firstElementChild.textContent=m;x.hidden=!desf;x.onclick=()=>{b.fim=null;b.hidden=true;desf()};b.hidden=false;tt=setTimeout(()=>{b.hidden=true;const f=b.fim;b.fim=null;f&&f()},desf?7000:4500)}
+const ir=v=>{V=v;if(G)vai(0);tela();scrollTo(0,0)};
+function novo(base){const D=Object.values(S.d).filter(o=>o.id!=='empresa').sort((a,b)=>b.upd-a.upd),ano=new Date().getFullYear(),n=Math.max(0,...D.map(l=>{const m=/^(\d+)\/(\d{4})$/.exec(l.num||'');return m&&+m[2]===ano?+m[1]:0}))+1;
+ return{tubos:[],boca:'0,5',larg:'4',...base,fotos:[],id:'l'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),num:String(n).padStart(3,'0')+'/'+ano,data:hoje()}}
+const usada=id=>Object.values(S.d).some(l=>(l.fotos||[]).some(f=>f.id===id));
+const tiraFotos=fs=>{for(const f of fs||[])if(!usada(f.id)&&assets)assets.delete(f.id).catch(()=>{})};
+
+$('volta').onclick=()=>{L=null;ir('lista')};$('emp').onclick=()=>{L=null;ir('empresa')};
+$('ant').onclick=()=>{L=null;ir('lista')};$('pdf').onclick=()=>baixa($('pdf'));
+app.addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(t.id==='busca')return itens(Object.values(S.d).filter(o=>o.id!=='empresa').sort((a,b)=>b.upd-a.upd),t.value);
+ if(V==='empresa'){if(!k)return;const o=S.d.empresa||{id:'empresa'};o[k]=t.value;return touch(o)}
+ if(!L)return;if(!k)return;
+ const i=t.closest('.it');if(i)L[i.parentElement.dataset.l][i.dataset.i][k]=t.value;else L[k]=t.value;
+ if(k==='cliente')$('tit').textContent=t.value||'Novo laudo';touch(L);corte()});
+app.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(b.id==='novo'){L=novo();touch(L);return ir('edit')}
+ if(b.id==='exemplo'){L={...clone(EX),id:'rascunho',data:hoje()};return ir('edit')}
+ if(d.a){const l=S.d[b.closest('li').dataset.id];if(d.a==='abre'){L=l;return ir('edit')}
+  if(d.a==='dup'){const c=novo(clone(l));c.cliente=(l.cliente||'')+' (cópia)';touch(c);toast('Laudo duplicado');return tela()}
+  delete S.d[l.id];delete S.dirty[l.id];S.del[l.id]=1;local();tela();return toast('Laudo apagado',()=>{delete S.del[l.id];touch(l);tela()},()=>{tiraFotos(l.fotos);push()})}
+ if(d.p){const i=$('f-bprof'),n=Math.max(0,(num(i.value)??num(L.nd)??0)+ +d.p);i.value=L.bprof=fmt(n);touch(L);return corte()}
+ if(d.add){const a=L[d.add]=L[d.add]||[];a.push({tipo:'Filtro',de:'',ate:''});touch(L);tela();return $(d.add+(a.length-1)+'-'+LST[d.add][0][0]).focus()}
+ if(d.rm){const i=+b.closest('.it').dataset.i,k=d.rm,l=L,o=l[k].splice(i,1)[0];touch(l);tela();return toast('Removido',()=>{l[k].splice(i,0,o);touch(l);if(L===l)tela()})}
+ if(b.id==='limpa'){const o=S.d.empresa||{id:'empresa'},v=o.ass;o.ass='';touch(o);tela();toast('Assinatura apagada',v&&(()=>{o.ass=v;touch(o);if(V==='empresa')tela()}))}
+ });
+/* fora do Claude: abre o menu de enviar do celular (WhatsApp, e-mail, Arquivos) ou baixa direto */
+async function fora(blob,nome){const f=new File([blob],nome,{type:'application/pdf'});
+ if(navigator.canShare&&navigator.canShare({files:[f]}))try{await navigator.share({files:[f],title:nome});return 'PDF pronto e enviado'}catch(x){if(x?.name==='AbortError')return 'PDF montado. Toque de novo para enviar'}
+ const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);return 'PDF baixado no celular'}
+async function baixa(b){if(!window.jspdf)return toast('O gerador de PDF não carregou. Confira a internet e abra o app de novo.');
+  b.disabled=true;b.textContent='Montando o PDF…';let msg='';try{const bl=await pdf(L);const nome=('Laudo '+(L.num||'')+' '+(L.cliente||'poco')).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\//g,'-').replace(/[^\w .-]/g,'').trim()+'.pdf';
+  if(downloads){try{await downloads.save({filename:nome,data:bl.b});msg='PDF baixado'}catch(x){if(x?.code==='declined')msg='O PDF não foi salvo';else if(x?.code==='rate_limited')msg='Espere um pouco e toque de novo';else msg=await fora(bl.b,nome)}}else msg=await fora(bl.b,nome);
+  if(bl.f)msg+=`, mas ${bl.f} foto(s) não carregaram`}catch(x){console.warn('pdf',x?.message);msg='Não deu para montar o PDF. Tente de novo.'}
+  b.disabled=false;b.textContent='Baixar laudo em PDF';toast(msg)}
+/* imagens */
+async function reduz(src,max,tipo='image/jpeg'){const u=URL.createObjectURL(src);try{const i=new Image();i.src=u;await i.decode();const k=Math.min(1,max/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));const g=c.getContext('2d');if(tipo==='image/jpeg'){g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height)}g.drawImage(i,0,0,c.width,c.height);return c}finally{URL.revokeObjectURL(u)}}
+app.addEventListener('change',async e=>{const t=e.target;
+ if(t.id==='logo'&&t.files[0])try{const c=await reduz(t.files[0],420,'image/png'),o=S.d.empresa||{id:'empresa'};o.logo=c.toDataURL('image/png');if(o.logo.length>250000)o.logo=(await reduz(t.files[0],420)).toDataURL('image/jpeg',.85);touch(o);tela()}catch(x){toast('Não deu para ler essa imagem')}});
+function pad(){const c=$('pad'),g=c.getContext('2d');g.lineWidth=5;g.lineCap=g.lineJoin='round';g.strokeStyle='#10262c';const a=E().ass;if(a){const i=new Image();i.onload=()=>g.drawImage(i,0,0);i.src=a}
+ const p=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*750/r.width,(e.clientY-r.top)*250/r.height]};let on=0;
+ c.onpointerdown=e=>{on=1;c.setPointerCapture(e.pointerId);g.beginPath();g.moveTo(...p(e))};c.onpointermove=e=>{if(on){g.lineTo(...p(e));g.stroke()}};c.onpointerup=c.onpointercancel=()=>{if(!on)return;on=0;const o=S.d.empresa||{id:'empresa'};o.ass=c.toDataURL('image/png');touch(o)}}
+
+/* ---------- PDF ---------- */
+async function pdf(l){const d=new jspdf.jsPDF({unit:'mm',format:'a4'}),e=E(),k=calc(l),X=18,W=174,B=276;let y=0,ff=0;
+ const s=t=>String(t??'').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...').replace(/[^\x09\x0a\x20-\xff]/g,'');
+ const C={ink:[16,38,44],soft:[80,102,108],agua:[0,86,107],line:[185,205,209],barro:[178,63,31]},cor=c=>C[c]||[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+ const fo=(z,b,c='ink')=>{d.setFont('helvetica',b?'bold':'normal');d.setFontSize(z);d.setTextColor(...cor(c))};
+ const pag=h=>{if(y+h>B){d.addPage();y=20}},tit=(t,h=16)=>{pag(h+10);y+=5;fo(13,1,'agua');d.text(t,X,y);y+=2;d.setDrawColor(...C.agua);d.setLineWidth(.4);d.line(X,y,X+W,y);y+=6};
+ const des=(g,x0,y0)=>{for(const p of g.P){const al=p.s?.length===9||p.f?.length===9;if(al)d.setGState(new d.GState({opacity:parseInt((p.s||p.f).slice(7),16)/255,'stroke-opacity':parseInt((p.s||p.f).slice(7),16)/255}));if(p.s)d.setDrawColor(...cor(p.s));if(p.f&&!p.t)d.setFillColor(...cor(p.f));d.setLineWidth(p.w||.2);const m=p.f&&p.s?'FD':p.f?'F':'S';
+  if(p.r)d.rect(x0+p.r[0],y0+p.r[1],p.r[2],Math.max(0,p.r[3]),m);else if(p.c)d.circle(x0+p.c[0],y0+p.c[1],p.c[2],m);else if(p.pl){for(let i=2;i<p.pl.length;i+=2)d.line(x0+p.pl[i-2],y0+p.pl[i-1],x0+p.pl[i],y0+p.pl[i+1])}else if(p.l)d.line(x0+p.l[0],y0+p.l[1],x0+p.l[2],y0+p.l[3]);else{fo(p.z*2.83,p.b,p.f);d.text(s(p.t[2]),x0+p.t[0],y0+p.t[1],{align:p.a==='end'?'right':p.a==='middle'?'center':'left'})}
+  if(al)d.setGState(new d.GState({opacity:1,'stroke-opacity':1}))}};
+ const img=(u,x,yy,mw,mh)=>{const p=d.getImageProperties(u),q=Math.min(mw/p.width,mh/p.height);d.addImage(u,p.fileType,x,yy,p.width*q,p.height*q);return[p.width*q,p.height*q]};
+ // cabeçalho
+ let hx=X;if(e.logo)try{hx+=img(e.logo,X,12,40,20)[0]+6}catch(x){}
+ fo(14,1);const en=d.splitTextToSize(s(e.nome||'Empresa de perfuração'),X+W-hx);d.text(en,hx,17);let hy=17+en.length*5.5;fo(9,0,'soft');for(const t of[[e.cnpj&&'CNPJ '+e.cnpj,e.tel,e.email].filter(Boolean).join('   '),e.end])if(t){const q=d.splitTextToSize(s(t),X+W-hx);d.text(q,hx,hy);hy+=q.length*4.2}
+ y=Math.max(hy,34)+3;d.setFillColor(...C.agua);d.rect(0,y,210,18,'F');d.setTextColor(255,255,255);d.setFont('helvetica','bold');d.setFontSize(17);d.text('Laudo técnico de poço tubular',X,y+11.5);d.setFontSize(10);d.text(s([l.num&&(l.ex?l.num:'Nº '+l.num),dbr(l.data)].filter(Boolean).join('   ')),X+W,y+11.3,{align:'right'});y+=26;
+ const rs=[['Profundidade',num(l.prof),' m'],['Nível estático',k.ne,' m'],['Nível dinâmico',k.nd,' m'],['Vazão',k.q,' L/h']];rs.forEach((r,i)=>{const x=X+i*W/4;fo(9,0,'soft');d.text(r[0],x,y);fo(17,1);d.text(r[1]==null?'-':fmt(r[1],r[0]==='Vazão'?0:2)+r[2],x,y+7.5)});y+=15;
+ if(l.cliente){fo(9,0,'soft');d.text('Cliente',X,y);fo(12,1);const q=d.splitTextToSize(s(l.cliente),W);d.text(q,X,y+5.5);y+=6+q.length*5.5}
+ {const a=[['Altura da bomba',num(l.bprof),' m','barro'],['Largura do poço',num(l.larg),' polegadas','ink'],['Livre abaixo da bomba',num(l.prof)!=null&&num(l.bprof)!=null&&num(l.prof)>=num(l.bprof)?num(l.prof)-num(l.bprof):null,' m','ink']].filter(q=>q[1]!=null);a.forEach((q,i)=>{fo(9,0,'soft');d.text(q[0],X+i*W/4,y);fo(17,1,q[3]);d.text(fmt(q[1])+q[2],X+i*W/4,y+7.5)});if(a.length)y+=12}
+ tit('Desenho do poço');{let g=perfil(l,W,B-y-42,3.7);if(y+g.H>B){d.addPage();y=20}des(g,X,y);y+=g.H}
+ pag(38);y+=4;if(e.ass&&!l.ex)try{img(e.ass,X,y,60,20)}catch(x){}y+=21;d.setDrawColor(...C.ink);d.setLineWidth(.3);d.line(X,y,X+85,y);y+=5;fo(10.5,1);d.text(s(e.resp||'Responsável técnico'),X,y);fo(9.5,0,'soft');d.text(s([e.tit,e.reg].filter(Boolean).join(', ')),X,y+4.8);
+ const N=d.getNumberOfPages();for(let i=1;i<=N;i++){d.setPage(i);fo(8.5,0,'soft');d.text(s([l.ex?'EXEMPLO com dados inventados, sem valor':'',e.nome,!l.ex&&l.num?'Laudo nº '+l.num:''].filter(Boolean).join('   ')),X,288);d.text(`Página ${i} de ${N}`,X+W,288,{align:'right'})}
+ return{b:d.output('blob'),f:ff}}
+
+/* ---------- medidor: balde e cronômetro ---------- */
+let G=0,t0=0,M={l:'20',s:''};try{M={...M,...JSON.parse(localStorage.getItem('laudo-poco-med')||'{}')}}catch(e){}
+const pg=$('pag'),vz=()=>{const l=num(M.l),s=num(M.s);return l>0&&s>0?l/s*3600:null};
+function relogio(q){const mx=[1000,2000,5000,10000,20000,50000,100000].find(m=>(q||0)<=m)||Math.ceil(q/100000)*100000,a=v=>(-210+240*Math.min(1,v/mx))*Math.PI/180,pt=(v,R)=>[160+R*Math.cos(a(v)),150+R*Math.sin(a(v))].map(r1),arco=(v,R)=>`M${pt(0,R)}A${R} ${R} 0 ${v/mx>.75?1:0} 1 ${pt(v,R)}`;
+ let t='';for(let i=0;i<=20;i++){const v=mx*i/20,g=i%4===0;t+=`<path d="M${pt(v,g?98:103)}L${pt(v,110)}" stroke="#0d5a2a" stroke-width="${g?3:1.3}"/>`;if(g){const [x,y]=pt(v,80);t+=`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" fill="#16432a">${mx>=5000?fmt(v/1000,1)+(v?' mil':''):fmt(v,0)}</text>`}}
+ const [nx,ny]=pt(q||0,94);return `<svg viewBox="0 0 320 292" role="img" aria-label="${q==null?'Medidor sem leitura':'Vazão de '+fmt(q,0)+' litros por hora'}" font-family="Barlow,sans-serif"><circle cx="160" cy="150" r="142" fill="#0f6b32"/><circle cx="160" cy="150" r="133" fill="#eafbea"/><path d="${arco(mx,119)}" fill="none" stroke="#bfe3c4" stroke-width="14"/>${q?`<path d="${arco(q,119)}" fill="none" stroke="#1fa64a" stroke-width="14"/>`:''}${t}<path d="M160 150L${nx} ${ny}" stroke="#b23f1f" stroke-width="5" stroke-linecap="round"/><circle cx="160" cy="150" r="10" fill="#16432a"/><text x="160" y="222" text-anchor="middle" font-size="36" font-weight="700" fill="#0f6b32">${q==null?'–':fmt(q,0)}</text><text x="160" y="243" text-anchor="middle" font-size="15" fill="#16432a">litros por hora</text>${q==null?'':`<text x="160" y="264" text-anchor="middle" font-size="13" fill="#16432a">${fmt(q/60,1)} litros por minuto</text>`}</svg>`}
+function med(){const q=t0?null:vz();$('rel').innerHTML=relogio(q);$('lt').innerHTML=[10,12,18,20,200].map(n=>`<button data-n="${n}" aria-pressed="${num(M.l)===n}">${n} L</button>`).join('');$('usa').disabled=q==null;$('usa').textContent=L?'Usar essa vazão no laudo de '+(L.cliente||'agora'):'Usar essa vazão em um laudo novo';try{localStorage.setItem('laudo-poco-med',JSON.stringify(M))}catch(e){}}
+function anda(){if(!t0)return;$('cro').textContent=fmt((Date.now()-t0)/1000,1)+' s. Toque quando encher';setTimeout(anda,100)}
+$('ml').value=M.l;$('ms').value=M.s;
+$('ml').oninput=e=>{M.l=e.target.value;med()};$('ms').oninput=e=>{M.s=e.target.value;med()};
+$('lt').onclick=e=>{const n=e.target.dataset.n;if(n){M.l=$('ml').value=n;med()}};
+$('cro').onclick=()=>{const c=$('cro');if(!t0){t0=Date.now();M.s=$('ms').value='';$('ms').disabled=true;c.classList.add('on');med();anda()}else{const s=(Date.now()-t0)/1000;t0=0;M.s=$('ms').value=s<.1?'':String(Math.round(s*10)/10).replace('.',',');$('ms').disabled=false;c.classList.remove('on');c.textContent='Medir de novo';med()}};
+$('usa').onclick=()=>{const q=vz();if(q==null)return;const l=L=L||novo(),v=l.q;l.q=fmt(q,0);touch(l);ir('edit');toast('Vazão de '+l.q+' litros por hora no laudo',v?()=>{l.q=v;touch(l);if(L===l)tela()}:null)};
+const vai=i=>pg.scrollTo({left:i*pg.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+function troca(i){if(i===G)return;G=i;$('p0').inert=i===1;$('p1').inert=i===0;$('p0').classList.toggle('fora',i===1);$('p1').classList.toggle('fora',i===0);$('med').style.transform='';for(const k of[0,1])$('a'+k).setAttribute('aria-current',k===i);$('bar').hidden=V!=='edit'||i===1;med();if(scrollY>pg.offsetTop)scrollTo(0,0)}
+let ts;pg.addEventListener('scroll',()=>{clearTimeout(ts);ts=setTimeout(()=>{troca(Math.round(pg.scrollLeft/pg.clientWidth))},90)});
+addEventListener('scroll',()=>{if(!G)$('med').style.transform=`translateY(${Math.max(0,scrollY-pg.offsetTop)}px)`},{passive:true});
+addEventListener('resize',()=>{pg.scrollLeft=G*pg.clientWidth});
+$('a0').onclick=()=>vai(0);$('a1').onclick=()=>vai(1);
+
+/* ---------- início ---------- */
+const hot=window.claude?.hot;hot?.snapshot(()=>({v:V,t:T,id:L?.id,r:L?.id==='rascunho'?L:null,S,g:G,t0}));
+const boot=x=>{x=x||{};if(x.S)for(const id in x.S.d)if(!S.d[id]||x.S.d[id].upd>S.d[id].upd){S.d[id]=x.S.d[id];if(x.S.dirty[id])S.dirty[id]=1}
+ if(x.v==='edit'&&(x.r||S.d[x.id])){V='edit';T=x.t;L=x.r||S.d[x.id]}else if(x.v==='empresa')V='empresa';tela();stat();liga();med();if(x.g)pg.scrollLeft=pg.clientWidth;if(x.t0){t0=x.t0;$('ms').disabled=true;$('cro').classList.add('on');med();anda()}};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>
